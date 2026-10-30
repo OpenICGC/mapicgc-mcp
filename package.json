@@ -1,0 +1,48 @@
+{
+  "name": "mapicgc-mcp",
+  "version": "0.1.0",
+  "description": "Servidor MCP (Model Context Protocol) que ensenya assistents d'IA a usar la llibreria mapicgc-gl-js (ICGC).",
+  "type": "module",
+  "license": "BSD-3-Clause",
+  "author": "Institut Cartogràfic i Geològic de Catalunya",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mapicgc",
+    "icgc",
+    "maplibre"
+  ],
+  "homepage": "https://github.com/OpenICGC/mapicgc-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenICGC/mapicgc-mcp.git"
+  },
+  "bin": {
+    "mapicgc-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "content"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/make-executable.js",
+    "dev": "tsc -p tsconfig.json --watch",
+    "start": "node dist/index.js",
+    "start:http": "node dist/http.js",
+    "sync": "node scripts/sync.js",
+    "prepublishOnly": "npm run sync && npm run build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.5.4",
+    "vitest": "^5.0.5"
+  }
+}
